@@ -80,4 +80,4 @@ In the Existing System, the check-in queue keeps growing until the end of the ru
 
 - `Simulation RunDuration { 4  h }` is set in every `.cfg`. Without it, JaamSim defaults to 8760 h (1 year), which makes the logs hundreds of MB.
 - A new run writes its logs next to the `.cfg` (ignored by `.gitignore`). To update the final logs, move them into `logs/`.
-- The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='	', skiprows=13)`).
+- The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='\t', skiprows=13)`).
