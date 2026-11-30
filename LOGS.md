@@ -1,6 +1,6 @@
 # Simulation Logs: PassengerLog vs QueueLog
 
-All three models (`existing-system.cfg`, `proposed-system-1.cfg`, `proposed-system-2.cfg`) have two loggers. When the simulation runs, JaamSim writes two files next to the `.cfg` file:
+All three models (`existing-system.cfg`, `proposed-system-1.cfg`, `proposed-system-2.cfg`) have two loggers. When the simulation runs, JaamSim writes two files next to the `.cfg` file. The final logs from a 4-hour run (the peak window in the assignment brief, `Simulation RunDuration { 4  h }`) are stored in [`logs/`](logs/):
 
 | File | JaamSim object | Written when | 1 row = |
 |---|---|---|---|
@@ -63,17 +63,21 @@ How the waiting times work: each `Queue` has a `StateAssignment` (e.g. `EconomyC
 | Main metric | waiting time & cycle time | queue length & throughput |
 | Weakness | passengers still queuing at the end are not logged | does not know who is waiting or for how long |
 
-## Example output (2-hour test run)
+## Results from the logs in `logs/` (4-hour run)
 
-| Hour 2 | Existing | Proposed 1 | Proposed 2 |
+| Metric | Existing | Proposed 1 | Proposed 2 |
 |---|---:|---:|---:|
-| Economy check-in queue (QueueLog) | 360 | 0 | 0 |
-| Passengers finished (`NumberAdded`) | 108 | 556 | 556 |
+| Passengers finished (PassengerLog rows) | 223 | 1188 | 1187 |
+| Average cycle time (min) | 88.6 | 8.4 | 8.4 |
+| Maximum cycle time (min) | 212.9 | 15.4 | 13.3 |
+| Average check-in counter wait (min) | 81.4 | 0.61 | 0.66 |
+| Max Economy check-in queue (QueueLog) | 764 | 8 | 8 |
+| Max Priority check-in queue (QueueLog) | 230 | 10 | 10 |
 
-In the Existing System, the economy check-in queue keeps growing: 1 desk cannot keep up with arrivals averaging one every 12 seconds. In PassengerLog, this shows up as a `WaitCounter` value that keeps climbing.
+In the Existing System, the check-in queue keeps growing until the end of the run: 1 desk cannot keep up with arrivals averaging one every 12 seconds. In PassengerLog, this shows up as a `WaitCounter` value that keeps climbing. Note that the Existing System's PassengerLog only covers the 223 passengers who finished; the ~990 still queuing at hour 4 are only visible in QueueLog.
 
 ## Notes
 
-- If `Simulation RunDuration` is not set, JaamSim uses the default of **8760 h (1 year)**. That gives about 2.6 million PassengerLog rows (a file of hundreds of MB). For a short experiment, set `Simulation RunDuration { 4  h }` or similar.
-- `.log` files are not committed (see `.gitignore`), because they are run outputs and can be very large.
-- The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='\t', skiprows=13)`).
+- `Simulation RunDuration { 4  h }` is set in every `.cfg`. Without it, JaamSim defaults to 8760 h (1 year), which makes the logs hundreds of MB.
+- A new run writes its logs next to the `.cfg` (ignored by `.gitignore`). To update the final logs, move them into `logs/`.
+- The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='	', skiprows=13)`).
