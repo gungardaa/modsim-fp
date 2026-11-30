@@ -93,3 +93,14 @@ All service-time distributions remain unchanged from the Existing System.
 - Merge both passenger classes into a shared boarding queue.
 - Increase service capacity without changing service-time distributions.
 - Retain the same passenger arrival, classification, and walking-time assumptions as the Existing System.
+---
+
+## Proposed System 2
+
+Model file: `proposed-system-2.cfg`. Adds a self check-in kiosk (5 units) and self bag drop (2 units) for Economy passengers, alongside 6 staffed Economy counters. The Priority fast-track is unchanged.
+
+---
+
+## Simulation Logs
+
+All three models write `PassengerLog` (one row per passenger: waiting time per stage and cycle time) and `QueueLog` (queue lengths every 1 minute). See [LOGS.md](LOGS.md) for details and the difference between the two.
