@@ -180,4 +180,28 @@ The trade-off is small: cycle time increases by about **0.2 minutes** compared w
 
 ## Simulation Logs
 
-All three models write `PassengerLog` (one row per passenger: waiting time per stage and cycle time) and `QueueLog` (queue lengths every 1 minute). See [LOGS.md](LOGS.md) for details and the difference between the two.
+The simulation generates three types of log files for each system. These are used to analyze passenger waiting times, queue behavior, and overall system stability.
+
+| File Type | Location | Purpose |
+|---|---|---|
+| **PassengerLog** (`.log`) | `logs/` | Data for every passenger who finished (waiting times per stage, cycle time). |
+| **QueueLog** (`.log`) | `logs/` | System snapshots every 1 minute (queue lengths, throughput). |
+| **Replication Summary** (`.dat`) | `logs/replications/` | Final metrics for 30 independent runs (mean and 95% confidence intervals). |
+
+### Log Locations and Replications
+
+- **Individual Run (Rep 1):** The files in `logs/` (e.g., `existing-system-PassengerLog.log`) contain data from the first replication only. These are used for detailed one-run analysis or Excel imports.
+- **Batch Runs (30 Reps):** The files in `logs/replications/` with the `-30rep.log` suffix contain all 30 replications in a single file, separated by `##### SCENARIO 1 - REPLICATION n #####` markers.
+- **Summary Data:** Each system has a `.dat` file in `logs/replications/` containing 31 rows (30 for individual replications and 1 summary row for the Mean and 95% Confidence Interval half-width).
+
+### Running the Simulation
+
+The models are configured to run 30 replications of 4 hours each. To regenerate the logs in batch mode (fastest):
+
+```powershell
+# Example for Proposed System 2
+& "path\to\JaamSim.exe" proposed-system-2.cfg -b -h
+```
+
+For a detailed explanation of columns, the difference between logs, and full performance tables, see **[LOGS.md](LOGS.md)**.
+

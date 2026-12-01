@@ -99,8 +99,15 @@ Output, next to the `.cfg`:
 
 | File | Content | Kept in |
 |---|---|---|
-| `<cfg-name>.dat` | 1 row per replication with every `RunOutputList` value; the last row is JaamSim's mean and 95% CI half-width | [`logs/`](logs/) |
+| `<cfg-name>.dat` | 1 row per replication with every `RunOutputList` value; the last row is JaamSim's mean and 95% CI half-width | [`logs/replications/`](logs/replications/) |
 | `<cfg-name>-PassengerLog.log`, `-QueueLog.log` | all 30 replications in one file, separated by `##### SCENARIO 1 - REPLICATION n #####` | [`logs/replications/`](logs/replications/) (`*-30rep.log`) |
+
+## Replication Summary (.dat)
+
+The `.dat` file provides the statistical summary of the 30 replications. 
+
+- **Structure:** 31 data rows. Rows 1–30 are the results of individual replications. Row 31 contains the **Sample Mean** followed by the **95% Confidence Interval half-width** (calculated using a t-distribution with 29 degrees of freedom).
+- **Column Differences:** The columns match the `Simulation RunOutputList` defined in the `.cfg`. Proposed System 2 includes extra columns for Kiosk and Bag Drop metrics which are absent in the other systems.
 
 `RunOutputList` columns:
 
@@ -133,7 +140,7 @@ Every replication, the mean, SD and CI are in [`simulation-logs.xlsx`](simulatio
 ## Notes
 
 - `Simulation RunDuration { 4  h }` is set in every `.cfg`. Without it, JaamSim defaults to 8760 h (1 year), which makes the logs hundreds of MB.
-- A new run writes its logs and `.dat` next to the `.cfg` (ignored by `.gitignore`). To update the final logs, move them into `logs/`.
+- A new run writes its logs and `.dat` next to the `.cfg` (ignored by `.gitignore`). To update the final documentation, move `.log` files to `logs/` and `.dat` / `*-30rep.log` files to `logs/replications/`.
 - [`simulation-logs.xlsx`](simulation-logs.xlsx) holds the six replication-1 logs as sheets, plus a `Summary` sheet whose formulas recompute the replication-1 results table above for manual checking.
 - The old Proposed System 2 QueueLog stopped at 3.983 h (the GUI run ended one snapshot early). The batch-run replication 1 has the full 241 snapshots up to 4.0 h.
 - The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='\t', skiprows=13)`).
