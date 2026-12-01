@@ -163,16 +163,16 @@ As a share of **all passengers** (Economy = 70%, Priority = 30%):
 
 The 4-kiosk configuration keeps the total at **27 units**, matching Proposed System 1. It also avoids creating a new bottleneck at self bag drop. A configuration with **7 Economy counters + 4 kiosks + only 1 bag drop** also totals 27 units, but bag drop becomes the new bottleneck: the queue grows to about 3 passengers on average and cycle time rises to about **8.9 minutes**.
 
-### Indicative Performance
+### Performance (JaamSim, 30 replications)
 
-The following comparison comes from the independent Python DES runs (30 replications × 4 hours). **Final numbers for the report should be taken from the JaamSim `PassengerLog` and `QueueLog`.**
+The following comparison comes from the JaamSim models themselves: 30 replications × 4 hours, mean ± 95% confidence half-width. See [LOGS.md](LOGS.md#30-replications) for how the replications are run and stored.
 
 | Metric | Proposed System 1 | **Proposed System 2 (final)** |
 |---|---:|---:|
-| Average cycle time | 8.31 min | **8.52 min** |
-| Economy / Priority cycle time | 8.42 / 8.03 min | **8.75 / 7.98 min** |
-| Average kiosk queue | – | **1.2 passengers** |
-| Maximum kiosk queue | – | **±9 passengers** |
+| Average cycle time | 8.34 ± 0.09 min | **8.50 ± 0.10 min** |
+| Economy / Priority cycle time | 8.48 / 8.00 min | **8.71 / 8.00 min** |
+| Average kiosk queue | – | **1.4 ± 0.3 passengers** |
+| Maximum kiosk queue | – | **9.9 ± 1.4 passengers** |
 
 The trade-off is small: cycle time increases by about **0.2 minutes** compared with Proposed System 1, while the kiosk queue remains short and does not grow until the end of the 4-hour peak. The system remains stable, and the number of staffed Economy counters is halved.
 
