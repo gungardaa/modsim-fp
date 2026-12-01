@@ -97,9 +97,86 @@ All service-time distributions remain unchanged from the Existing System.
 
 ## Proposed System 2
 
-Model file: `proposed-system-2.cfg`. Adds a self check-in kiosk (5 units) and self bag drop (2 units) for Economy passengers, alongside 6 staffed Economy counters. The Priority fast-track is unchanged.
+Proposed System 2 introduces self-service check-in for Economy passengers while keeping the Priority fast-track unchanged. The final configuration uses **4 self check-in kiosks** so that the total number of service units remains **27**, the same as Proposed System 1. This makes the comparison between the two proposed systems fair: with the same total capacity, Proposed System 2 requires only **half the staffed Economy counters** (6 instead of 12).
 
----
+### Final Capacity Configuration
+
+| Component | Proposed System 1 | **Proposed System 2 ** |
+|---|---:|---:|
+| Staffed Economy check-in counters | 12 | **6** |
+| Self check-in kiosks | – | **4** |
+| Self bag drop units | – | **2** |
+| Priority check-in counters | 3 | **3** |
+| Economy security lanes | 6 | **6** |
+| Priority security lanes | 3 | **3** |
+| Boarding gates | 3 | **3** |
+| **Total service units** | **27** | **27** |
+
+### Passenger Flow
+
+```text
+Arrival
+  → Passenger classification
+  → Economy / Priority check-in
+  → Economy / Priority security
+  → Shared boarding gates
+  → Exit
+```
+
+- **Priority passengers** always use the Priority check-in counter and Priority security lane. They are **not routed to the kiosk**.
+- **Economy passengers** are split into three check-in modes:
+  - **Mode 1** → staffed Economy counter → security
+  - **Mode 2** → kiosk → self bag drop → security
+  - **Mode 3** → kiosk only → security
+
+### `CheckInModeDist` for Economy Passengers
+
+```text
+CheckInModeDist ValueList       { 1   2   3 }
+CheckInModeDist ProbabilityList { 0.5 0.3 0.2 }
+```
+
+| Mode | Probability | Meaning | Flow |
+|---:|---:|---|---|
+| **1** | 50% | Staffed counter check-in | Economy counter → Security |
+| **2** | 30% | Kiosk with checked baggage | Kiosk → Self bag drop → Security |
+| **3** | 20% | Kiosk with cabin baggage only | Kiosk → Security |
+
+`CheckInModeDist` applies **only to Economy passengers**. Priority passengers are always assigned `Mode = 1`:
+
+```text
+this.obj.Mode = this.obj.Class == 2 ? 1 : [CheckInModeDist].Value
+```
+
+Therefore, kiosk users are **50% of Economy passengers** (`0.3 + 0.2`). Among kiosk users, **60%** use bag drop (`0.3 / 0.5`) and **40%** go directly to security (`0.2 / 0.5`).
+
+As a share of **all passengers** (Economy = 70%, Priority = 30%):
+
+| Route | Calculation | Share of all passengers |
+|---|---|---:|
+| Staffed Economy counter | 0.7 × 0.5 | **35%** |
+| Kiosk + self bag drop | 0.7 × 0.3 | **21%** |
+| Kiosk only | 0.7 × 0.2 | **14%** |
+| Priority counter | – | **30%** |
+
+### Why 4 Kiosks?
+
+The 4-kiosk configuration keeps the total at **27 units**, matching Proposed System 1. It also avoids creating a new bottleneck at self bag drop. A configuration with **7 Economy counters + 4 kiosks + only 1 bag drop** also totals 27 units, but bag drop becomes the new bottleneck: the queue grows to about 3 passengers on average and cycle time rises to about **8.9 minutes**.
+
+### Indicative Performance
+
+The following comparison comes from the independent Python DES runs (30 replications × 4 hours). **Final numbers for the report should be taken from the JaamSim `PassengerLog` and `QueueLog`.**
+
+| Metric | Proposed System 1 | **Proposed System 2 (final)** |
+|---|---:|---:|
+| Average cycle time | 8.31 min | **8.52 min** |
+| Economy / Priority cycle time | 8.42 / 8.03 min | **8.75 / 7.98 min** |
+| Average kiosk queue | – | **1.2 passengers** |
+| Maximum kiosk queue | – | **±9 passengers** |
+
+The trade-off is small: cycle time increases by about **0.2 minutes** compared with Proposed System 1, while the kiosk queue remains short and does not grow until the end of the 4-hour peak. The system remains stable, and the number of staffed Economy counters is halved.
+
+
 
 ## Simulation Logs
 
