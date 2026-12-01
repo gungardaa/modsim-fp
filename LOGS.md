@@ -70,7 +70,7 @@ How the waiting times work: each `Queue` has a `StateAssignment` (e.g. `EconomyC
 | Passengers finished (PassengerLog rows) | 223 | 1188 | 1187 |
 | Average cycle time (min) | 88.6 | 8.4 | 8.54 |
 | Maximum cycle time (min) | 212.9 | 15.4 | 13.61 |
-| Average check-in counter wait (min) | 81.4 | 0.66 | 0.66 |
+| Average check-in counter wait (min) | 81.4 | 0.61 | 0.66 |
 | Max Economy check-in queue (QueueLog) | 764 | 8 | 8 |
 | Max Priority check-in queue (QueueLog) | 230 | 10 | 10 |
 
@@ -80,4 +80,5 @@ In the Existing System, the check-in queue keeps growing until the end of the ru
 
 - `Simulation RunDuration { 4  h }` is set in every `.cfg`. Without it, JaamSim defaults to 8760 h (1 year), which makes the logs hundreds of MB.
 - A new run writes its logs next to the `.cfg` (ignored by `.gitignore`). To update the final logs, move them into `logs/`.
+- [`simulation-logs.xlsx`](simulation-logs.xlsx) holds all six logs as sheets, plus a `Summary` sheet whose formulas recompute the results table above for manual checking. Proposed System 2's QueueLog ends at 3.983 h (240 snapshots, last `NumberAdded` = 1179), one snapshot short of the other two systems.
 - The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='\t', skiprows=13)`).
