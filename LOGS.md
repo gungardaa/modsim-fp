@@ -68,9 +68,9 @@ How the waiting times work: each `Queue` has a `StateAssignment` (e.g. `EconomyC
 | Metric | Existing | Proposed 1 | Proposed 2 |
 |---|---:|---:|---:|
 | Passengers finished (PassengerLog rows) | 223 | 1188 | 1187 |
-| Average cycle time (min) | 88.6 | 8.4 | 8.4 |
-| Maximum cycle time (min) | 212.9 | 15.4 | 13.3 |
-| Average check-in counter wait (min) | 81.4 | 0.61 | 0.66 |
+| Average cycle time (min) | 88.6 | 8.4 | 8.54 |
+| Maximum cycle time (min) | 212.9 | 15.4 | 13.61 |
+| Average check-in counter wait (min) | 81.4 | 0.66 | 0.66 |
 | Max Economy check-in queue (QueueLog) | 764 | 8 | 8 |
 | Max Priority check-in queue (QueueLog) | 230 | 10 | 10 |
 
