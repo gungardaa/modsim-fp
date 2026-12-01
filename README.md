@@ -97,7 +97,7 @@ All service-time distributions remain unchanged from the Existing System.
 
 ## Proposed System 2
 
-Proposed System 2 introduces self-service check-in for Economy passengers while keeping the Priority fast-track unchanged. The final configuration uses **4 self check-in kiosks** so that the total number of service units remains **27**, the same as Proposed System 1. This makes the comparison between the two proposed systems fair: with the same total capacity, Proposed System 2 requires only **half the staffed Economy counters** (6 instead of 12).
+Proposed System 2 introduces self-service check-in for Economy passengers while keeping the Priority fast-track unchanged. The final configuration uses **4 self check-in kiosks** so that the total number of service units remains **27**, the same as Proposed System 1. This makes the comparison between the two proposed systems fair.
 
 ### Final Capacity Configuration
 
@@ -167,7 +167,7 @@ The 4-kiosk configuration keeps the total at **27 units**, matching Proposed Sys
 
 The following comparison comes from the JaamSim models themselves: 30 replications × 4 hours, mean ± 95% confidence half-width. See [LOGS.md](LOGS.md#30-replications) for how the replications are run and stored.
 
-| Metric | Proposed System 1 | **Proposed System 2 (final)** |
+| Metric | Proposed System 1 | **Proposed System 2** |
 |---|---:|---:|
 | Average cycle time | 8.34 ± 0.09 min | **8.50 ± 0.10 min** |
 | Economy / Priority cycle time | 8.48 / 8.00 min | **8.71 / 8.00 min** |
