@@ -1,2 +1,3 @@
 # fresh run output lands next to the .cfg; final logs are kept in logs/
 /*.log
+/*.dat

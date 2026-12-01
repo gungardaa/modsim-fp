@@ -1,12 +1,12 @@
 Simulation	SoftwareName	JaamSim	-
 Simulation	SoftwareVersion	2026-05	-
-Simulation	ConfigurationFile	D:\Documents\Coding\Pemodelan Simulasi\FP\FP\proposed-system-2.cfg	-
+Simulation	ConfigurationFile	C:\Users\MSI CYBORG\Downloads\modsim-fp\proposed-system-2.cfg	-
 Simulation	ScenarioNumber	1.0	-
 Simulation	ScenarioIndex	{1}	-
 Simulation	ReplicationNumber	1.0	-
 Simulation	RunNumber	1.0	-
 Simulation	RunIndex	{1}	-
-Simulation	PresentTimeAndDate	Dec 01, 2026 07:46	-
+Simulation	PresentTimeAndDate	Des 01, 2026 09:56	-
 Simulation	PresentSimulationTime	0.0	h
 Simulation	RunDuration	4.0	h
 Simulation	InitializationDuration	0.0	h
@@ -1199,3 +1199,4 @@ this.SimTime/1[h]	this.obj	this.obj.Class	this.obj.Mode	this.obj.TotalTime/1[min
 3.9933052066666668	PassengerGenerator_1184	1.0	3.0	8.25758215	0.0	0.7358175333333333	0.0	0.0	0.24945523333333333
 3.9948387891666663	PassengerGenerator_1185	1.0	1.0	8.161522483333334	0.0	0.0	0.0	0.13865108333333334	0.23626001666666666
 3.9949999733333335	PassengerGenerator_1181	2.0	1.0	9.4625541	2.632006816666667	0.0	0.0	0.0	0.0
+
