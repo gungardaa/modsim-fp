@@ -142,5 +142,4 @@ Every replication, the mean, SD and CI are in [`simulation-logs.xlsx`](simulatio
 - `Simulation RunDuration { 4  h }` is set in every `.cfg`. Without it, JaamSim defaults to 8760 h (1 year), which makes the logs hundreds of MB.
 - A new run writes its logs and `.dat` next to the `.cfg` (ignored by `.gitignore`). To update the final documentation, move `.log` files to `logs/` and `.dat` / `*-30rep.log` files to `logs/replications/`.
 - [`simulation-logs.xlsx`](simulation-logs.xlsx) holds the six replication-1 logs as sheets, plus a `Summary` sheet whose formulas recompute the replication-1 results table above for manual checking.
-- The old Proposed System 2 QueueLog stopped at 3.983 h (the GUI run ended one snapshot early). The batch-run replication 1 has the full 241 snapshots up to 4.0 h.
 - The files are tab-separated, so they can be opened directly in Excel / pandas (`pd.read_csv(path, sep='\t', skiprows=13)`).

@@ -4,7 +4,9 @@
 
 ### Passenger Flow
 
+```text
 Arrival → Passenger Classification → Check-in → Security Screening → Boarding Gate → Exit
+```
 
 ### Passenger Classification
 
@@ -25,7 +27,6 @@ Arrival → Passenger Classification → Check-in → Security Screening → Boa
 ### Additional Parameters
 
 Passenger walking time is modeled using `EntityConveyor`.
-
 Assumed walking speed: **1.2 m/s**
 
 | **Route** | **Distance** | **Travel Time** |
@@ -34,16 +35,6 @@ Assumed walking speed: **1.2 m/s**
 | Check-in → Security | 60 m | 50 seconds |
 | Security → Boarding Gate | 150 m | 125 seconds |
 
-### Implemented JaamSim Objects
-
-- **Passenger Generation:** `Passenger`, `PassengerArrivalDist`, `PassengerGenerator`
-- **Passenger Classification:** `PassengerClassDist`, `PassengerClassRouter`
-- **Economy Process:** `EconomyCheckInQueue`, `EconomyCheckIn`, `EconomySecurityQueue`, `EconomySecurity`
-- **Priority Process:** `PriorityCheckInQueue`, `PriorityCheckIn`, `PrioritySecurityQueue`, `PrioritySecurity`
-- **Boarding:** `BoardingGateQueue`, `BoardingGates`, `PassengerExit`
-- **Conveyors:** `EconomyToCheckIn`, `PriorityToCheckIn`, `EconomyToSecurity`, `PriorityToSecurity`, `EconomyToBoarding`, `PriorityToBoarding`
-
----
 
 ## Proposed System 1
 
@@ -53,9 +44,11 @@ Increase the number of service units while maintaining separate Economy and Prio
 
 ### Passenger Flow
 
+```text
 Arrival → Passenger Classification → Dedicated Check-in → Dedicated Security Screening → Shared Boarding Gates → Exit
+```
 
-### Proposed Capacity
+### Implemented Changes
 
 | **Component** | **Existing System** | **Proposed System 1** |
 |---|---:|---:|
@@ -78,14 +71,6 @@ All service-time distributions remain unchanged from the Existing System.
 | Priority Security | Triangular (0.8, 1.2, 2.0) minutes |
 | Boarding Gates | Exponential (mean 0.4 minutes) |
 
-### Implemented Changes
-
-- Economy Check-in capacity increased from 1 to 12 using `EntityProcessor`.
-- Priority Check-in capacity increased from 1 to 3 using `EntityProcessor`.
-- Economy Security capacity increased from 2 to 6.
-- Priority Security capacity increased from 2 to 3.
-- Boarding Gates capacity increased from 2 to 3.
-
 ### Design Approach
 
 - Maintain separate Economy and Priority check-in processes.
@@ -93,15 +78,15 @@ All service-time distributions remain unchanged from the Existing System.
 - Merge both passenger classes into a shared boarding queue.
 - Increase service capacity without changing service-time distributions.
 - Retain the same passenger arrival, classification, and walking-time assumptions as the Existing System.
----
+
 
 ## Proposed System 2
 
-Proposed System 2 introduces self-service check-in for Economy passengers while keeping the Priority fast-track unchanged. The final configuration uses **4 self check-in kiosks** so that the total number of service units remains **27**, the same as Proposed System 1. This makes the comparison between the two proposed systems fair.
+Proposed System 2 introduces self-service check-in for Economy passengers. The final configuration uses **4 self check-in kiosks** so that the total number of service units remains **27**, the same as Proposed System 1. This makes the comparison between the two proposed systems fair.
 
 ### Final Capacity Configuration
 
-| Component | Proposed System 1 | **Proposed System 2 ** |
+| Component | Proposed System 1 | Proposed System 2 |
 |---|---:|---:|
 | Staffed Economy check-in counters | 12 | **6** |
 | Self check-in kiosks | – | **4** |
@@ -115,19 +100,14 @@ Proposed System 2 introduces self-service check-in for Economy passengers while 
 ### Passenger Flow
 
 ```text
-Arrival
-  → Passenger classification
-  → Economy / Priority check-in
-  → Economy / Priority security
-  → Shared boarding gates
-  → Exit
+Arrival → Passenger classification → Economy / Priority check-in → Economy / Priority security → Shared boarding gates → Exit
 ```
 
 - **Priority passengers** always use the Priority check-in counter and Priority security lane. They are **not routed to the kiosk**.
 - **Economy passengers** are split into three check-in modes:
-  - **Mode 1** → staffed Economy counter → security
-  - **Mode 2** → kiosk → self bag drop → security
-  - **Mode 3** → kiosk only → security
+  - **Mode 1**: staffed Economy counter → security
+  - **Mode 2**: kiosk → self bag drop → security
+  - **Mode 3**: kiosk only → security
 
 ### `CheckInModeDist` for Economy Passengers
 
@@ -161,7 +141,7 @@ As a share of **all passengers** (Economy = 70%, Priority = 30%):
 
 ### Why 4 Kiosks?
 
-The 4-kiosk configuration keeps the total at **27 units**, matching Proposed System 1. It also avoids creating a new bottleneck at self bag drop. A configuration with **7 Economy counters + 4 kiosks + only 1 bag drop** also totals 27 units, but bag drop becomes the new bottleneck: the queue grows to about 3 passengers on average and cycle time rises to about **8.9 minutes**.
+The 4-kiosk configuration keeps the total at **27 units**, matching Proposed System 1. It also avoids creating a new bottleneck at self bag drop. A configuration with **6 Economy counters + 4 kiosks + only 2 bag drop** also totals 27 units.
 
 ### Performance (JaamSim, 30 replications)
 
